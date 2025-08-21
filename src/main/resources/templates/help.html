@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pahana Edu | Help</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom background gradient */
+        .bg-gradient-custom {
+            background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <!-- Help Container -->
+    <div class="bg-white shadow-xl rounded-2xl overflow-hidden w-full max-w-2xl">
+        <!-- Header with brand name -->
+        <div class="bg-gradient-custom p-6 text-center text-white">
+            <h1 class="text-3xl font-bold">Pahana Edu</h1>
+        </div>
+
+        <!-- Help Content -->
+        <div class="p-8">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Help Section & System Guidelines</h2>
+            
+            <p class="text-gray-700 mb-6">Welcome to the Pahana Edu Online Billing System! This guide will help you understand how to use the application.</p>
+            
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">1. User Authentication</h3>
+            <p class="text-gray-700 mb-4">To access the system, you must log in with a valid username and password. If your login fails, an error message will appear, and you can try again.</p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">2. Main Menu</h3>
+            <p class="text-gray-700 mb-4">After logging in, you'll be taken to the main menu. From here, you can navigate to different sections of the application:</p>
+            <ul class="list-disc list-inside text-gray-700 mb-6 ml-4 space-y-2">
+                <li><strong>Customers:</strong> Manage customer accounts (add, view, and delete).</li>
+                <li><strong>Items:</strong> Manage the items available in the shop (add, view, and delete).</li>
+                <li><strong>Bills:</strong> View past bills and generate new ones.</li>
+                <li><strong>Generate Bill:</strong> Create a new bill for a customer.</li>
+                <li><strong>Logout:</strong> Securely exit the application.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">3. Generating a Bill</h3>
+            <p class="text-gray-700 mb-4">To create a new bill, go to the "Generate Bill" section. You can select a customer and choose the items they purchased, along with the quantity for each item. The system will automatically calculate the total bill amount.</p>
+
+            <div class="flex justify-center mt-6">
+                <a th:href="@{/menu}" class="bg-blue-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-blue-600 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-md">
+                    Back to Menu
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

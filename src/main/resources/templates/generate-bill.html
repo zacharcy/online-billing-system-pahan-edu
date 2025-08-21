@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Bill</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-2xl w-full">
+        <h2 class="text-2xl font-semibold text-center text-gray-800 mb-6">Generate Bill</h2>
+        
+        <p th:if="${message}" th:text="${message}" class="text-center text-green-600 mb-4"></p>
+        <p th:if="${error}" th:text="${error}" class="text-center text-red-600 mb-4"></p>
+
+        <!-- Error message div - initially hidden -->
+        <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+            <span class="block sm:inline">Please select at least one item with a quantity greater than zero.</span>
+        </div>
+
+        <!-- Correct form action with added validation -->
+        <form th:action="@{/bills/save}" method="post" class="space-y-4" onsubmit="return validateForm()">
+            <div>
+                <label for="accountNumber" class="block text-sm font-medium text-gray-700">Select Customer</label>
+                <select id="accountNumber" name="accountNumber" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    <option th:each="customer : ${customers}" 
+                            th:value="${customer.accountNumber}" 
+                            th:text="${customer.name + ' (' + customer.accountNumber + ')'}">
+                    </option>
+                </select>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-4">Select Items</h3>
+            <div th:each="item : ${items}" class="flex items-center space-x-4 mb-2">
+                <input type="checkbox" th:id="'item-' + ${item.id}" th:name="'selectedItems'" th:value="${item.id}" class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+                <label th:for="'item-' + ${item.id}" th:text="${item.name + ' (Rs. ' + item.price + ')'}" class="text-sm font-medium text-gray-700 flex-1"></label>
+                <div class="flex items-center">
+                    <label th:for="'quantity-' + ${item.id}" class="text-sm text-gray-500 mr-2">Qty:</label>
+                    <input type="number" th:id="'quantity-' + ${item.id}" th:name="'quantities'" value="1" min="1" class="w-20 px-2 py-1 text-sm border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-6">
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                    Generate Bill
+                </button>
+            </div>
+        </form>
+        
+        <div class="mt-6 text-center">
+            <a th:href="@{/menu}" class="text-blue-500 hover:underline">Back to Menu</a>
+        </div>
+    </div>
+    
+    <!-- JavaScript for client-side validation -->
+    <script>
+        function validateForm() {
+            // Get all checked checkboxes
+            const checkedItems = document.querySelectorAll('input[name="selectedItems"]:checked');
+            const errorMessageDiv = document.getElementById('error-message');
+
+            // If no items are selected, show error and stop submission
+            if (checkedItems.length === 0) {
+                errorMessageDiv.classList.remove('hidden');
+                return false;
+            }
+
+            // Loop through selected items and check if their quantity is valid
+            for (let i = 0; i < checkedItems.length; i++) {
+                const itemId = checkedItems[i].value;
+                const quantityInput = document.getElementById('quantity-' + itemId);
+                if (quantityInput.value <= 0) {
+                    errorMessageDiv.classList.remove('hidden');
+                    return false;
+                }
+            }
+
+            // If validation passes, hide any existing error message and allow form submission
+            errorMessageDiv.classList.add('hidden');
+            return true;
+        }
+    </script>
+</body>
+</html>
